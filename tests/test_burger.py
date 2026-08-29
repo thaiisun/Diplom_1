@@ -12,15 +12,18 @@ class TestBurger:
 
     def test_set_buns_sets_bun(self, burger, bun_mock):
         burger.set_buns(bun_mock)
+
         assert burger.bun == bun_mock
 
     def test_add_ingredient_adds_ingredient_to_list(self, burger, sauce_mock):
         burger.add_ingredient(sauce_mock)
+
         assert burger.ingredients == [sauce_mock]
 
     def test_add_ingredient_keeps_order(self, burger, sauce_mock, filling_mock):
         burger.add_ingredient(sauce_mock)
         burger.add_ingredient(filling_mock)
+
         assert burger.ingredients == [sauce_mock, filling_mock]
 
     @pytest.mark.parametrize('index, expected_order', [
@@ -76,8 +79,7 @@ class TestBurger:
 
         burger.get_price()
 
-        bun_mock.get_price.assert_called_once()
-        sauce_mock.get_price.assert_called_once()
+        assert bun_mock.get_price.call_count == 1 and sauce_mock.get_price.call_count == 1
 
     def test_get_receipt_returns_expected_text(self, burger, bun_mock, sauce_mock):
         burger.set_buns(bun_mock)
